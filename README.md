@@ -1,23 +1,35 @@
 # Tall Order
 
-A calorie tracker drawn as a picnic. Every food you log lands on a sandwich as a layer as thick as its calories, and the lid hangs from a balloon at your daily goal.
+A calorie, protein and strength tracker for losing fat and keeping muscle. Plain HTML, CSS and JavaScript, with no build step: open `index.html` in a browser to run it.
 
-It is one file, `index.html`, with no build step. Open it in any browser.
+## What it does
 
-## Using it
+- **Plan** turns age, height, weight, goal and activity into a daily calorie and protein target.
+- **Today** logs food by search, by typing (`2 eggs`, `burger 450 30p`) or from favourites, and shows what's left for the day. The barbell fills with a plate for each day logged, and a tall one for each day on target.
+- **Recipes** has 25 recipes with calories and protein per serving, scaled ingredients and a shopping list to copy.
+- **Train** has two dumbbell sessions to alternate, and remembers the weights used.
+- **Progress** shows the weight trend, the last 14 days of calories, a weekly review and milestones.
+- **Learn** has 12 short lessons, most with a source.
 
-- **Add a food:** type what you ate and press Enter to take the top match. `2 eggs`, `half avocado` and `3 oz chicken breast` all work out the amount.
-- **Not in the list:** put the calories after the name, like `birthday cake 400`, or just type `300`.
-- **Repeat yourself:** the buttons under the search box learn what you usually have at each meal, and an empty meal offers a copy of the day before.
-- **Change or delete:** tap a food in the list, or its layer on the sandwich.
-- **Goal:** tap "Goal 2,000" to change it. The lid drops on when you are within 100 calories.
-- **Ants:** one for each day in a row that you logged something.
+## Files
 
-The built-in list holds more than 200 common foods. Their calories are typical averages, so use the label's figure when you have one.
+| File | What's in it |
+| --- | --- |
+| `index.html` | Page structure |
+| `style.css` | Layout, colours, light and dark themes |
+| `data.js` | Foods, recipes, training sessions and lessons |
+| `app.js` | Everything that runs |
 
-## Where the log is kept
+## Where data is kept
 
-- Opened as a file, the log stays in that browser (`localStorage`). Clearing site data erases it.
-- Opened as a Claude artifact, it is saved privately to your Claude account, so it follows you between devices. "Ask Claude to estimate this" also works only there.
+As a Claude artifact, each person's log is saved privately to their account. Opened as a plain file, it is saved in that browser only. Claude's food estimates and custom recipes only appear in the artifact.
 
-The two logs are separate. "Copy log as CSV" gives you a copy of either.
+## How the numbers work
+
+- Daily burn uses the Mifflin-St Jeor equation times an activity factor. The deficit is 500 calories a day for each pound a week, limited to 1% of body weight a week.
+- Calculated targets never go below 1,200 calories (female) or 1,500 (male). Goals below a BMI of 18.5 and ages under 18 are refused.
+- Protein is 1.6 g per kg of goal weight, up to 35% of calories.
+- A day is on target from 85% to 105% of the calorie goal.
+- The weight trend is a weighted average that smooths out daily water changes.
+
+All of these are estimates, not medical advice.
